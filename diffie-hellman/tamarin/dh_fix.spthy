@@ -1,0 +1,87 @@
+/*
+  Ideea corecturii:
+  In varianta vulnerabila, fiecare parte accepta orice cheie publica venita
+  din retea. In varianta corectata, o accepta numai daca e chiar cheia
+  celuilalt din PKI, adica daca se potriveste cu faptul !Pk(nume, cheie).
+  Asa atacatorul nu mai poate strecura cheia lui, 'g'^x.
+  In practica, asta corespunde unei chei publice semnate de o autoritate
+  (certificat), ca in TLS.
+  Restrictia NotG apare identic in ambele variante si exclude cheia triviala 'g'.
+*/
+
+theory DiffieHellman_Fix
+begin
+
+builtins: diffie-hellman
+
+// Fiecare agent are o pereche de chei DH statica: privKey si 'g'^privKey.
+// !Pk este directorul public de chei (PKI): leaga numele agentului de cheia lui publica.
+rule create_identities:
+    let
+        pubKey = 'g'^~privKey
+    in
+    [ Fr(~privKey) ]
+  -->
+    [ !Identity($A, ~privKey, pubKey), !Pk($A, pubKey), Out(pubKey) ]
+
+// Clientul trimite cheia lui publica.
+rule client_hello:
+    [ !Identity($client, ~clientPrivKey, clientPubKey)
+    , !Pk($server, serverPubKey) ]
+  -->
+    [ Out(<'client_hello', $client, $server, clientPubKey>) ]
+
+// Serverul accepta cheia publica primita NUMAI daca este cheia clientului din PKI.
+rule receive_client_hello_send_server_hello:
+    let
+        sessionKey = clientPubKey^~serverPrivKey
+    in
+    [ !Identity($server, ~serverPrivKey, serverPubKey)
+    , In(<'client_hello', client, $server, clientPubKey>)
+    , !Pk(client, clientPubKey) ]
+  --[ NotG(clientPubKey)                          // respinge cheia trivial 'g'
+    , ServerCreateSession($server, client, sessionKey) ]->
+    [ Session($server, client, sessionKey)
+    , Out(<'server_hello', $server, client, serverPubKey>) ]
+
+// Clientul accepta cheia publica primita NUMAI daca este cheia serverului din PKI.
+rule receive_server_hello:
+    let
+        sessionKey = serverPubKey^~clientPrivKey
+    in
+    [ !Identity($client, ~clientPrivKey, clientPubKey)
+    , In(<'server_hello', server, $client, serverPubKey>)
+    , !Pk(server, serverPubKey) ]
+  --[ NotG(serverPubKey)                          // respinge cheia trivial 'g'
+    , ClientCreateSession($client, server, sessionKey) ]->
+    [ Session($client, server, sessionKey) ]
+
+// Cheia publica primita nu poate fi chiar 'g' (adica g^1): altfel cheia de sesiune
+// ar fi g^c, cheia publica a clientului, deci publica (acelasi truc ca DH_neutral).
+// Echivalentul verificarii "if serverPubKey <> g" din modelul ProVerif.
+restriction NotG:
+  "All x #i. NotG(x) @ i ==> not(x = 'g')"
+
+// Sanitate: clientul si serverul pot ajunge la aceeasi cheie.
+lemma executable:
+  exists-trace
+  "Ex c s k #i #j.
+      ClientCreateSession(c, s, k) @ #i
+    & ServerCreateSession(s, c, k) @ #j
+    & not(c = s)"
+
+// MITM din perspectiva clientului: cheia lui de sesiune ar trebui sa fie secreta.
+lemma client_key_secrecy:
+  "All client server sessionKey #i.
+      ClientCreateSession(client, server, sessionKey) @ #i
+    & not(sessionKey = DH_neutral)
+    ==> not(Ex #k. K(sessionKey) @ #k)"
+
+// MITM din perspectiva serverului.
+lemma server_key_secrecy:
+  "All server client sessionKey #i.
+      ServerCreateSession(server, client, sessionKey) @ #i
+    & not(sessionKey = DH_neutral)
+    ==> not(Ex #k. K(sessionKey) @ #k)"
+
+end

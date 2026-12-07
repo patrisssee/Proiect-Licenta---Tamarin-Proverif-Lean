@@ -1,0 +1,90 @@
+(* DIFFIE-HELLMAN STATIC - VARIANTA CORECTATA
+
+   Fiecare agent are o pereche de chei DH statica: sk si g^sk.
+     1. C -> S : client_hello, C, S, g^c
+     2. S -> C : server_hello, S, C, g^s
+     cheia de sesiune: C calculeaza (g^s)^c,  S calculeaza (g^c)^s,  ambele = g^(cs)
+
+   VARIANTA CORECTATA: fiecare parte accepta cheia publica primita NUMAI daca este
+   cheia celuilalt din PKI (tabela pki). Atacatorul nu mai poate strecura cheia lui, g^z.
+   In practica: cheie publica semnata de o autoritate (certificat), ca in TLS.
+
+   Rulare:  proverif dh_fix.pv
+   Rezultat obtinut:
+     client_key_secrecy: true   (proprietate demonstrata)
+     server_key_secrecy: true   (proprietate demonstrata)
+     sanitate:           false  (clientul poate stabili o cheie, deci modelul e executabil) *)
+
+(* canalul public, controlat de atacatorul Dolev-Yao *)
+free c: channel.
+
+(* tipuri *)
+type host.     (* identitatea unui agent *)
+type G.        (* elemente ale grupului: g, g^x, g^(xy) *)
+type exponent. (* cheile private (exponentii) *)
+
+(* Diffie-Hellman: generatorul g si exponentierea, cu ecuatia (g^x)^y = (g^y)^x *)
+const g: G [data].
+fun exp(G, exponent): G.
+equation forall x: exponent, y: exponent; exp(exp(g, x), y) = exp(exp(g, y), x).
+
+(* criptare simetrica: o folosesc doar ca sa testez secretul cheii de sesiune *)
+fun senc(bitstring, G): bitstring.
+reduc forall m: bitstring, k: G; sdec(senc(m, k), k) = m.
+
+(* agentii cinstiti si cheile lor private (necunoscute atacatorului) *)
+free A, B: host.
+fun skOf(host): exponent [private].
+
+(* (!!! fixul) PKI: leaga numele agentului de cheia lui publica.
+   Doar procesul principal scrie in tabela; atacatorul nu poate adauga intrari. *)
+table pki(host, G).
+
+(* doua secrete: daca atacatorul afla cheia de sesiune, le poate decripta *)
+free secretC: bitstring [private].
+free secretS: bitstring [private].
+
+(* etichetele mesajelor *)
+const client_hello: bitstring.
+const server_hello: bitstring.
+
+(* evenimente *)
+event ClientCreateSession(host, host, G).   (* ClientCreateSession(client, server, cheie) *)
+event ServerCreateSession(host, host, G).   (* ServerCreateSession(server, client, cheie) *)
+
+(* MITM din perspectiva clientului: cheia lui de sesiune ar trebui sa fie secreta *)
+query attacker(secretC).
+
+(* MITM din perspectiva serverului *)
+query attacker(secretS).
+
+(* Sanitate: clientul poate stabili o cheie. ProVerif trebuie sa raspunda "false". *)
+query cl: host, s: host, k: G; event(ClientCreateSession(cl, s, k)).
+
+(* Clientul: trimite cheia lui publica *)
+let Client(me: host) =
+  in(c, srv: host);                                         (* cu ce server vorbeste *)
+  out(c, (client_hello, me, srv, exp(g, skOf(me))));
+  in(c, (=server_hello, s: host, =me, serverPubKey: G));
+  get pki(=s, =serverPubKey) in                             (* (!!! fixul) doar cheia serverului din PKI *)
+  if serverPubKey <> g then                                 (* respinge cheia trivial g (ca DH_neutral in Tamarin) *)
+  let sessionKey = exp(serverPubKey, skOf(me)) in
+  event ClientCreateSession(me, s, sessionKey);
+  out(c, senc(secretC, sessionKey)).                        (* foloseste cheia *)
+
+(* Serverul: accepta cheia publica primita NUMAI daca este cheia clientului din PKI *)
+let Server(me: host) =
+  in(c, (=client_hello, cl: host, =me, clientPubKey: G));
+  get pki(=cl, =clientPubKey) in                            (* (!!! fixul) doar cheia clientului din PKI *)
+  if clientPubKey <> g then                                 (* respinge cheia trivial g (ca DH_neutral in Tamarin) *)
+  let sessionKey = exp(clientPubKey, skOf(me)) in
+  event ServerCreateSession(me, cl, sessionKey);
+  out(c, (server_hello, me, cl, exp(g, skOf(me))));
+  out(c, senc(secretS, sessionKey)).                        (* foloseste cheia *)
+
+process
+  out(c, exp(g, skOf(A)));                                  (* cheile publice sunt publice *)
+  out(c, exp(g, skOf(B)));
+  insert pki(A, exp(g, skOf(A)));                           (* (!!! fixul) inregistrare in PKI *)
+  insert pki(B, exp(g, skOf(B)));
+  ( (!Client(A)) | (!Client(B)) | (!Server(A)) | (!Server(B)) )

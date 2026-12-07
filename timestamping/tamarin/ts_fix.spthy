@@ -1,0 +1,65 @@
+// VARIANTA CORECTATA: clientul pune in cerere un nonce proaspat ~n, TSA il include
+// in marca semnata, iar clientul verifica faptul ca nonce-ul din raspuns este al lui:
+// cerere: <h(d), n>        marca: tok = sign(<h(d), t, n>, skTSA)
+// O marca veche contine alt nonce, deci nu mai poate fi reluata
+
+// analyzed: ts_fix.spthy
+// processing time: 0.28s
+
+// executable (exists-trace): verified (9 steps)
+// freshness (all-traces): verified (6 steps)
+
+theory Timestamp_Fix
+begin
+
+builtins: signing, hashing
+
+// TSA: o singura autoritate, cheia ei privata nu se compromite niciodata.
+rule Setup_TSA:
+    [ Fr(~sk) ]
+  --[ TsaSetup() ]->
+    [ !TsaLtk(~sk), !TsaPk(pk(~sk)), Out(pk(~sk)) ]
+
+// Clientul porneste o sesiune noua si genereaza un nonce proaspat ~n.
+rule Client_Request:
+    [ Fr(~sid), Fr(~n) ]
+  --[ ClientRequest(~sid, $d) ]->
+    [ St_C(~sid, $d, ~n), Out(<'tsreq', h($d), ~n>) ]          // (!!! fixul: nonce in cerere)
+
+// TSA include nonce-ul primit in marca semnata.
+rule TSA_Respond:
+    [ In(<'tsreq', x, n>), Fr(~t), !TsaLtk(skT) ]
+  --[ Stamp(x, ~t) ]->
+    [ Out(<'tsresp', x, ~t, n, sign(<x, ~t, n>, skT)>) ]       // (!!! fixul: nonce in marca)
+
+// Clientul accepta marca NUMAI daca contine nonce-ul lui (potrivirea pe n).
+rule Client_Accept:
+    [ St_C(sid, d, n), In(<'tsresp', h(d), t, n, tok>), !TsaPk(pkT) ]
+  --[ Eq(verify(tok, <h(d), t, n>, pkT), true)     // (!!! fixul: se verifica si nonce-ul)
+    , ClientAccepts(sid, d, t) ]->
+    [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ i ==> x = y"
+
+restriction One_TSA:
+  "All #i #j. TsaSetup() @ i & TsaSetup() @ j ==> #i = #j"
+
+// Sanitate: exista o executie CINSTITA, in care marca acceptata de client
+// a fost emisa de TSA dupa cererea lui (TSA raspunde la cererea clientului).
+lemma executable:
+  exists-trace
+  "Ex sid d t #i #r #j. // # momente de timp
+      ClientAccepts(sid, d, t) @ i // actiunea a avut loc la momentul i
+    & ClientRequest(sid, d) @ r
+    & Stamp(h(d), t) @ j
+    & r < j" // momentul r este inainte de j
+
+// Proprietatea de securitate (prospetimea raspunsului): aceeasi ca in varianta vulnerabila.
+lemma freshness:
+  "All sid d t #i #r.
+      ClientAccepts(sid, d, t) @ i 
+    & ClientRequest(sid, d) @ r
+      ==> Ex #j. Stamp(h(d), t) @ j & r < j"
+
+end

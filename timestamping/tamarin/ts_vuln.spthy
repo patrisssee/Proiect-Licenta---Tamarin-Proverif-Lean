@@ -1,0 +1,80 @@
+// ATAC DE TIP TIMESTAMPING
+
+// Scenariu: 
+// - Clientul C vrea o marca temporala pentru documentul d: trimite TSA hash-ul h(d)
+// - TSA raspunde cu marca: tok = sign(<h(d),t>, skTSA), unde t=timpul curent
+// - Protocolul ruleaza peste HTTP simplu (fara HTTPS), deci atacatorul poate
+// intercepta retine si retrimite raspunsuri (MiTM: Wi-fi public, proxy, ARP spoofing)
+
+// VARIANTA VULNERABILA: cererea nu contine nonce
+
+// Atacul: atacatorul obtine o marca veche pentru h(d) si i-o retrimite 
+// la o cerere noua. Clientul o accepta, desi nu a fost emisa pentru cererea lui
+// ATAC DE TIP REPLAY
+
+// Rulare:  tamarin-prover --prove ts_vuln.spthy
+// analyzed: ts_vuln.spthy
+
+//   processing time: 0.24s
+  
+//   executable (exists-trace): verified (8 steps)
+//   freshness (all-traces): falsified - found trace (7 steps)
+
+theory Timestamp_Vuln
+begin
+
+builtins: signing, hashing
+
+// TSA: o singura autoritate, cheia ei privata nu se compromite niciodata.
+rule Setup_TSA:
+    [ Fr(~sk) ]
+  --[ TsaSetup() ]->
+    [ !TsaLtk(~sk), !TsaPk(pk(~sk)), Out(pk(~sk)) ]
+
+// Clientul porneste o sesiune noua (~sid) si cere o marca pentru documentul $d.
+// Cererea contine DOAR hash-ul documentului.
+rule Client_Request:
+    [ Fr(~sid) ]
+  --[ ClientRequest(~sid, $d) ]->
+    [ St_C(~sid, $d), Out(<'tsreq', h($d)>) ]
+
+// TSA marcheaza orice hash primit, cu timpul curent ~t.
+// Stamp(x, ~t): TSA a emis marca pentru x cu timpul t (pozitia in trace = momentul emiterii).
+rule TSA_Respond:
+    [ In(<'tsreq', x>), Fr(~t), !TsaLtk(skT) ]
+  --[ Stamp(x, ~t) ]->
+    [ Out(<'tsresp', x, ~t, sign(<x, ~t>, skT)>) ]
+
+// Clientul accepta orice marca valida a TSA pentru h(d).
+// Nu are cum sa verifice ca marca a fost emisa pentru cererea LUI.
+rule Client_Accept:
+    [ St_C(sid, d), In(<'tsresp', h(d), t, tok>), !TsaPk(pkT) ]
+  --[ Eq(verify(tok, <h(d), t>, pkT), true)        // marca e semnata de TSA si acopera h(d)
+    , ClientAccepts(sid, d, t) ]->
+    [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ i ==> x = y"
+
+restriction One_TSA:
+  "All #i #j. TsaSetup() @ i & TsaSetup() @ j ==> #i = #j"
+
+// Sanitate: exista o executie CINSTITA, in care marca acceptata de client
+// a fost emisa de TSA dupa cererea lui (TSA raspunde la cererea clientului).
+lemma executable:
+  exists-trace
+  "Ex sid d t #i #r #j.
+      ClientAccepts(sid, d, t) @ i
+    & ClientRequest(sid, d) @ r
+    & Stamp(h(d), t) @ j
+    & r < j"
+
+// Proprietatea de securitate (prospetimea raspunsului):
+// daca clientul accepta marca cu timpul t in sesiunea sid, atunci TSA a emis-o
+// DUPA ce clientul a trimis cererea din aceasta sesiune (nu e o marca veche reluata).
+lemma freshness:
+  "All sid d t #i #r.
+      ClientAccepts(sid, d, t) @ i & ClientRequest(sid, d) @ r
+      ==> Ex #j. Stamp(h(d), t) @ j & r < j"
+
+end

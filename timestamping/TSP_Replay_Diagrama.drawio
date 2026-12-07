@@ -1,0 +1,192 @@
+<mxfile host="65bd71144e">
+    <diagram name="Atac replay (varianta vulnerabila)" id="tsp1">
+        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1400" pageHeight="870" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="tsp1_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;align=center;" value="C (client)&lt;br&gt;cere marci temporale" vertex="1">
+                    <mxGeometry height="54" width="220" x="90" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp1_2" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;strokeWidth=1;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="200" y="74" as="sourcePoint"/>
+                        <mxPoint x="200" y="700" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp1_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;align=center;" value="Z (atacatorul)&lt;br&gt;in retea, HTTP fara TLS" vertex="1">
+                    <mxGeometry height="54" width="220" x="590" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp1_4" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;strokeWidth=1;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="700" y="74" as="sourcePoint"/>
+                        <mxPoint x="700" y="700" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp1_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;align=center;" value="TSA&lt;br&gt;autoritate de marcare temporala" vertex="1">
+                    <mxGeometry height="54" width="220" x="1090" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp1_6" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;strokeWidth=1;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1200" y="74" as="sourcePoint"/>
+                        <mxPoint x="1200" y="700" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp1_7" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#000000;fillColor=none;strokeColor=none;labelBackgroundColor=#ffffff;" value="Sesiunea veche: clientul cere o marca pentru documentul d" vertex="1">
+                    <mxGeometry height="24" width="900" x="20" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp1_8" edge="1" parent="1" style="endArrow=block;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1;labelBackgroundColor=#ffffff;" value="1: tsreq = h(d)        (fara nonce)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="200" y="150" as="sourcePoint"/>
+                        <mxPoint x="1200" y="150" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp1_9" edge="1" parent="1" style="endArrow=block;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1;labelBackgroundColor=#ffffff;" value="2: tok0 = sign(&amp;lt;h(d), t0&amp;gt;, skTSA)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1200" y="205" as="sourcePoint"/>
+                        <mxPoint x="200" y="205" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp1_10" parent="1" style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;" value="Z vede tot traficul (HTTP simplu)&lt;br&gt;si retine tok0." vertex="1">
+                    <mxGeometry height="50" width="280" x="560" y="225" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp1_11" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#b85450;strokeWidth=2;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="40" y="320" as="sourcePoint"/>
+                        <mxPoint x="1360" y="320" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp1_12" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#b85450;fillColor=none;strokeColor=none;labelBackgroundColor=#ffffff;" value="Mai tarziu: clientul cere o marca NOUA pentru acelasi d (ex: re-timestamping, retrimitere)" vertex="1">
+                    <mxGeometry height="22" width="1200" x="40" y="296" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp1_13" edge="1" parent="1" style="endArrow=block;html=1;fontSize=11;strokeColor=#b85450;strokeWidth=1;labelBackgroundColor=#ffffff;" value="3: tsreq = h(d)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="200" y="390" as="sourcePoint"/>
+                        <mxPoint x="700" y="390" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp1_14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;" value="Z blocheaza cererea:&lt;br&gt;nu o mai trimite la TSA." vertex="1">
+                    <mxGeometry height="50" width="300" x="760" y="405" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp1_15" edge="1" parent="1" style="endArrow=block;html=1;fontSize=11;strokeColor=#b85450;strokeWidth=2;labelBackgroundColor=#ffffff;" value="4: tok0  (marca VECHE, reluata)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="700" y="500" as="sourcePoint"/>
+                        <mxPoint x="200" y="500" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp1_16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=left;" value="5: C verifica:&lt;br&gt;- tok0 semnat de TSA: OK&lt;br&gt;- acopera h(d): OK&lt;br&gt;=&amp;gt; ACCEPTA tok0 ca raspuns la cererea 3&lt;br&gt;   (t0 e de dinainte de cererea lui)" vertex="1">
+                    <mxGeometry height="110" width="320" x="40" y="530" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp1_17" parent="1" style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;" value="Cauza: cererea nu contine nimic unic pentru sesiune.&lt;br&gt;Clientul nu poate deosebi o marca emisa pentru cererea lui de una veche.&lt;br&gt;Practic: HTTP fara TLS =&amp;gt; Z poate intercepta, retine si retrimite (Wi-Fi public, proxy)." vertex="1">
+                    <mxGeometry height="75" width="640" x="40" y="725" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp1_18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;align=left;" value="Rezultat Tamarin (tsp_vuln.spthy):&lt;br&gt;  executable  verified&lt;br&gt;  freshness   falsified - found trace (replay)" vertex="1">
+                    <mxGeometry height="75" width="190" x="790" y="725" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp1_19" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;fillColor=none;strokeColor=none;labelBackgroundColor=#ffffff;" value="Notatii: h = hash, tok = marca temporala, t0 = timpul din marca veche, sign(m, skTSA) = semnatura TSA pe m." vertex="1">
+                    <mxGeometry height="40" width="1300" x="40" y="815" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="Varianta corectata (nonce)" id="tsp2">
+        <mxGraphModel dx="2725" dy="1511" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="870" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="tsp2_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;align=center;" value="C (client)&lt;br&gt;cere marci temporale" vertex="1">
+                    <mxGeometry height="54" width="220" x="90" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp2_2" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;strokeWidth=1;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="200" y="74" as="sourcePoint"/>
+                        <mxPoint x="200" y="700" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp2_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;align=center;" value="Z (atacatorul)&lt;br&gt;in retea, HTTP fara TLS" vertex="1">
+                    <mxGeometry height="54" width="220" x="590" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp2_4" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;strokeWidth=1;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="700" y="74" as="sourcePoint"/>
+                        <mxPoint x="700" y="700" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp2_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;align=center;" value="TSA&lt;br&gt;autoritate de marcare temporala" vertex="1">
+                    <mxGeometry height="54" width="220" x="1090" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp2_6" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;strokeWidth=1;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1200" y="74" as="sourcePoint"/>
+                        <mxPoint x="1200" y="700" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp2_7" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#000000;fillColor=none;strokeColor=none;labelBackgroundColor=#ffffff;" value="Sesiunea veche: cererea contine un nonce n0" vertex="1">
+                    <mxGeometry height="24" width="900" x="20" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp2_8" edge="1" parent="1" style="endArrow=block;html=1;fontSize=11;strokeColor=#82b366;strokeWidth=1;labelBackgroundColor=#ffffff;" value="1: tsreq = h(d), n0">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="200" y="150" as="sourcePoint"/>
+                        <mxPoint x="1200" y="150" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp2_9" edge="1" parent="1" style="endArrow=block;html=1;fontSize=11;strokeColor=#82b366;strokeWidth=1;labelBackgroundColor=#ffffff;" value="2: tok0 = sign(&amp;lt;h(d), t0, n0&amp;gt;, skTSA)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1200" y="205" as="sourcePoint"/>
+                        <mxPoint x="200" y="205" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp2_10" parent="1" style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;" value="Z retine tok0, dar tok0 este&lt;br&gt;legat de nonce-ul n0." vertex="1">
+                    <mxGeometry height="50" width="280" x="560" y="225" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp2_11" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#b85450;strokeWidth=2;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="40" y="320" as="sourcePoint"/>
+                        <mxPoint x="1360" y="320" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp2_12" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#b85450;fillColor=none;strokeColor=none;labelBackgroundColor=#ffffff;" value="Mai tarziu: clientul cere o marca NOUA pentru acelasi d, cu un nonce NOU n1" vertex="1">
+                    <mxGeometry height="22" width="1200" x="40" y="296" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp2_13" edge="1" parent="1" style="endArrow=block;html=1;fontSize=11;strokeColor=#b85450;strokeWidth=1;labelBackgroundColor=#ffffff;" value="3: tsreq = h(d), n1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="200" y="390" as="sourcePoint"/>
+                        <mxPoint x="700" y="390" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp2_14" edge="1" parent="1" style="endArrow=block;html=1;fontSize=11;strokeColor=#b85450;strokeWidth=1;labelBackgroundColor=#ffffff;" value="4: tok0  (contine n0)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="700" y="445" as="sourcePoint"/>
+                        <mxPoint x="200" y="445" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp2_15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=left;" value="5: n0 != n1  =&amp;gt; RESPINGE tok0" vertex="1">
+                    <mxGeometry height="60" width="320" x="40" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp2_16" parent="1" style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;" value="Z nu poate pune n1 in tok0:&lt;br&gt;ar trebui sa semneze cu skTSA." vertex="1">
+                    <mxGeometry height="60" width="340" x="760" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp2_17" edge="1" parent="1" style="endArrow=block;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1;labelBackgroundColor=#ffffff;" value="6: singura optiune: trimite cererea mai departe">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="700" y="580" as="sourcePoint"/>
+                        <mxPoint x="1200" y="580" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp2_18" edge="1" parent="1" style="endArrow=block;html=1;fontSize=11;strokeColor=#82b366;strokeWidth=1;labelBackgroundColor=#ffffff;" value="7: tok1 = sign(&amp;lt;h(d), t1, n1&amp;gt;, skTSA)  - marca PROASPATA">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1200" y="640" as="sourcePoint"/>
+                        <mxPoint x="200" y="640" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tsp2_19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=left;" value="Corectura: clientul genereaza un nonce nou la fiecare cerere, TSA il include&lt;br&gt;in marca semnata, iar clientul verifica faptul ca nonce-ul din raspuns e al lui.&lt;br&gt;O marca veche are alt nonce, deci nu mai poate fi reluata." vertex="1">
+                    <mxGeometry height="75" width="640" x="40" y="725" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp2_20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;align=left;" value="Rezultat Tamarin (tsp_fix.spthy):&lt;br&gt;  executable  verified&lt;br&gt;  freshness   verified" vertex="1">
+                    <mxGeometry height="75" width="640" x="720" y="725" as="geometry"/>
+                </mxCell>
+                <mxCell id="tsp2_21" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;fillColor=none;strokeColor=none;labelBackgroundColor=#ffffff;" value="Diferenta fata de varianta vulnerabila: nonce-ul n in cerere, in marca semnata si in verificarea clientului." vertex="1">
+                    <mxGeometry height="40" width="1300" x="40" y="815" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

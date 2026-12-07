@@ -1,0 +1,22 @@
+Legenda:
+
+- Dreptunghiuri = regulile protocolului. Fiecare are 3 randuri:
+[ premisele ]               ce consuma regula, de ex. In(...), Fr(~t), !TsaLtk(~sk)
+#nume : Regula[Actiuni]     numele nodului si actiunile din trace, de ex. Stamp(h($d), ~t)
+[ concluziile ]             ce produce, de ex. Out(<'tsresp', ...>)
+
+Culorile doar deosebesc regulile intre ele;
+
+- Elipse = actiunile atacatorului:
+    -> c_h[!KU(h($d))]` => construieste singur h($d) (c = construct, h = hash)
+    -> isend => trimite un mesaj in retea, care ajunge la un `In(...)` al protocolului
+    -> irecv primeste un mesaj scos de protocol cu Out(...)
+    -> d_0_snd => desface o pereche: pastreaza a doua componenta (d = deconstruct, snd = second)
+    -> coerce[!KU(...)] => transforma ce a extras intr-o cunostinta pe care o poate folosi mai departe
+
+- Sagetile
+    -> neagra plina = o stare care trece de la o regula la alta, de ex. St_C din Client_Request la Client_Accept 
+    -> gri plina = un fapt persistent "!", de ex. !TsaPk din Setup_TSA folosit de Client_Accept 
+    -> rosu-portocalie plina => atacatorul extrage ceva dintr-un mesaj primit 
+    -> rosie intrerupta => atacatorul foloseste ceva ce stie ca sa construiasca sau trimita un mesaj 
+    -> neagra intrerupta => ordine in timp impusa de formula lemei: asta se intampla inaintea aceleia 
