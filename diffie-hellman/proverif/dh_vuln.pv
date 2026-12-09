@@ -6,13 +6,7 @@
      cheia de sesiune: C calculeaza (g^s)^c,  S calculeaza (g^c)^s,  ambele = g^(cs)
 
    VARIANTA VULNERABILA: fiecare parte accepta ORICE cheie publica venita din retea.
-   Atacatorul isi pune cheia lui (g^z) in locul cheii celuilalt (man-in-the-middle).
-
-   Rulare:  proverif dh_vuln.pv
-   Rezultat obtinut:
-     client_key_secrecy: false  (atac gasit: MITM)
-     server_key_secrecy: false  (atac gasit: MITM)
-     sanitate:           false  (clientul poate stabili o cheie, deci modelul e executabil) *)
+   Atacatorul isi pune cheia lui (g^z) in locul cheii celuilalt (man-in-the-middle).*)
 
 (* canalul public, controlat de atacatorul Dolev-Yao *)
 free c: channel.

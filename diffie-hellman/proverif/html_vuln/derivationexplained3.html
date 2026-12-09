@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: derivation for query 3</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>Explained derivation</H1>
+
+<ol>
+
+<li><a name=step1>The attacker has some term <span class="var">srv_2</span>.<br>
+<span class="pred">attacker</span>(<span class="var">srv_2</span>).<br>
+
+<li><a name=step2>We assume as hypothesis that<br>
+<span class="pred">attacker</span>(<span class="var">serverPubKey_2</span>).<br>
+
+<li><a name=step3>The attacker initially knows <span class="name">B</span>[].<br>
+<span class="pred">attacker</span>(<span class="name">B</span>[]).<br>
+
+<li><a name=step4>We assume as hypothesis that<br>
+<span class="pred">attacker</span>(<span class="var">s_2</span>).<br>
+
+<li><a name=step5>Using the function <span class="fun">server_hello</span> the attacker may obtain <span class="fun">server_hello</span>.<br>
+<span class="pred">attacker</span>(<span class="fun">server_hello</span>).<br>
+
+<li><a name=step6>By <a href="#step5">5</a>, the attacker may know <span class="fun">server_hello</span>.<br>
+By <a href="#step4">4</a>, the attacker may know <span class="var">s_2</span>.<br>
+By <a href="#step3">3</a>, the attacker may know <span class="name">B</span>[].<br>
+By <a href="#step2">2</a>, the attacker may know <span class="var">serverPubKey_2</span>.<br>
+Using the function <span class="fun">4-tuple</span> the attacker may obtain <span class="fun"></span>(<span class="fun">server_hello</span>,<span class="var">s_2</span>,<span class="name">B</span>[],<span class="var">serverPubKey_2</span>).<br>
+<span class="pred">attacker</span>(<span class="fun"></span>(<span class="fun">server_hello</span>,<span class="var">s_2</span>,<span class="name">B</span>[],<span class="var">serverPubKey_2</span>)).<br>
+
+<li><a name=step7>The message <span class="var">srv_2</span> that the attacker may have by <a href="#step1">1</a> may be received at input <a href="process_1.html#occ14" target="process" class="occ">{14}</a>.<br>
+The message <span class="fun"></span>(<span class="fun">server_hello</span>,<span class="var">s_2</span>,<span class="name">B</span>[],<span class="var">serverPubKey_2</span>) that the attacker may have by <a href="#step6">6</a> may be received at input <a href="process_1.html#occ16" target="process" class="occ">{16}</a>.<br>
+We have <span class="var">serverPubKey_2</span> <span class="conn">&ne;</span> <span class="fun">g</span>.<br>
+So event <span class="fun">ClientCreateSession</span>(<span class="name">B</span>[],<span class="var">s_2</span>,<span class="fun">exp</span>(<span class="var">serverPubKey_2</span>,<span class="fun">skOf</span>(<span class="name">B</span>[]))) may be executed at <a href="process_1.html#occ19" target="process" class="occ">{19}</a>.<br>
+<span class="pred">event</span>(<span class="fun">ClientCreateSession</span>(<span class="name">B</span>[],<span class="var">s_2</span>,<span class="fun">exp</span>(<span class="var">serverPubKey_2</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])))).<br>
+
+<li><a name=step8>By <a href="#step7">7</a>, <span class="pred">event</span>(<span class="fun">ClientCreateSession</span>(<span class="name">B</span>[],<span class="var">s_2</span>,<span class="fun">exp</span>(<span class="var">serverPubKey_2</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])))).<br>
+The goal is reached, represented in the following fact:<br>
+<span class="pred">event</span>(<span class="fun">ClientCreateSession</span>(<span class="name">B</span>[],<span class="var">s_2</span>,<span class="fun">exp</span>(<span class="var">serverPubKey_2</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])))).<br>
+
+</ol>
+</body>
+</html>

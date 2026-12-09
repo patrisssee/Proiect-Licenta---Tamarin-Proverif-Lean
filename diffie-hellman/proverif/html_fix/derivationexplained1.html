@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: derivation for query 1</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>Explained derivation</H1>
+
+<ol>
+
+<li><a name=step1>The attacker has some term <span class="var">srv_2</span>.<br>
+<span class="pred">attacker</span>(<span class="var">srv_2</span>).<br>
+
+<li><a name=step2>The message <span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])) may be sent to the attacker at output <a href="process_1.html#occ2" target="process" class="occ">{2}</a>.<br>
+<span class="pred">attacker</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[]))).<br>
+
+<li><a name=step3>The attacker initially knows <span class="name">B</span>[].<br>
+<span class="pred">attacker</span>(<span class="name">B</span>[]).<br>
+
+<li><a name=step4>Using the function <span class="fun">server_hello</span> the attacker may obtain <span class="fun">server_hello</span>.<br>
+<span class="pred">attacker</span>(<span class="fun">server_hello</span>).<br>
+
+<li><a name=step5>By <a href="#step4">4</a>, the attacker may know <span class="fun">server_hello</span>.<br>
+By <a href="#step3">3</a>, the attacker may know <span class="name">B</span>[].<br>
+By <a href="#step3">3</a>, the attacker may know <span class="name">B</span>[].<br>
+By <a href="#step2">2</a>, the attacker may know <span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])).<br>
+Using the function <span class="fun">4-tuple</span> the attacker may obtain <span class="fun"></span>(<span class="fun">server_hello</span>,<span class="name">B</span>[],<span class="name">B</span>[],<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[]))).<br>
+<span class="pred">attacker</span>(<span class="fun"></span>(<span class="fun">server_hello</span>,<span class="name">B</span>[],<span class="name">B</span>[],<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])))).<br>
+
+<li><a name=step6>The entry <span class="fun">pki</span>(<span class="name">B</span>[],<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[]))) may be inserted in a table at insert <a href="process_1.html#occ4" target="process" class="occ">{4}</a>.<br>
+<span class="pred">table</span>(<span class="fun">pki</span>(<span class="name">B</span>[],<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])))).<br>
+
+<li><a name=step7>The message <span class="var">srv_2</span> that the attacker may have by <a href="#step1">1</a> may be received at input <a href="process_1.html#occ17" target="process" class="occ">{17}</a>.<br>
+The message <span class="fun"></span>(<span class="fun">server_hello</span>,<span class="name">B</span>[],<span class="name">B</span>[],<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[]))) that the attacker may have by <a href="#step5">5</a> may be received at input <a href="process_1.html#occ19" target="process" class="occ">{19}</a>.<br>
+The entry <span class="fun">pki</span>(<span class="name">B</span>[],<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[]))) that may be in a table by <a href="#step6">6</a> may be read at get <a href="process_1.html#occ24" target="process" class="occ">{24}</a>.<br>
+So event <span class="fun">ClientCreateSession</span>(<span class="name">B</span>[],<span class="name">B</span>[],<span class="fun">exp</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])),<span class="fun">skOf</span>(<span class="name">B</span>[]))) may be executed at <a href="process_1.html#occ22" target="process" class="occ">{22}</a>.<br>
+<span class="pred">event</span>(<span class="fun">ClientCreateSession</span>(<span class="name">B</span>[],<span class="name">B</span>[],<span class="fun">exp</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])),<span class="fun">skOf</span>(<span class="name">B</span>[])))).<br>
+
+<li><a name=step8>By <a href="#step7">7</a>, <span class="pred">event</span>(<span class="fun">ClientCreateSession</span>(<span class="name">B</span>[],<span class="name">B</span>[],<span class="fun">exp</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])),<span class="fun">skOf</span>(<span class="name">B</span>[])))).<br>
+The goal is reached, represented in the following fact:<br>
+<span class="pred">event</span>(<span class="fun">ClientCreateSession</span>(<span class="name">B</span>[],<span class="name">B</span>[],<span class="fun">exp</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>[])),<span class="fun">skOf</span>(<span class="name">B</span>[])))).<br>
+
+</ol>
+</body>
+</html>

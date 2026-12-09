@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: process 0</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>Process 0 (the initial process)</H1>
+<a name=occ1 class="occ">{1}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">A</span>)));<br>
+<a name=occ2 class="occ">{2}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">B</span>)));<br>
+(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ3 class="occ">{3}</a> <span class="keyword">!</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ4 class="occ">{4}</a> <span class="keyword">let</span> <span class="var">me</span>: <span class="type">host</span> = <span class="name">A</span> <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ5 class="occ">{5}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="var">srv</span>: <span class="type">host</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ6 class="occ">{6}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun"></span>(<span class="fun">client_hello</span>,<span class="var">me</span>,<span class="var">srv</span>,<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="var">me</span>))));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ7 class="occ">{7}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="fun"></span>(=<span class="fun">server_hello</span>,<span class="var">s</span>: <span class="type">host</span>,=<span class="var">me</span>,<span class="var">serverPubKey</span>: <span class="type">G</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ8 class="occ">{8}</a> <span class="keyword">if</span> (<span class="var">serverPubKey</span> <span class="fun">&lt;&gt;</span> <span class="fun">g</span>) <span class="keyword">then</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ9 class="occ">{9}</a> <span class="keyword">let</span> <span class="var">sessionKey</span>: <span class="type">G</span> = <span class="fun">exp</span>(<span class="var">serverPubKey</span>,<span class="fun">skOf</span>(<span class="var">me</span>)) <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ10 class="occ">{10}</a> <span class="keyword">event</span> <span class="fun">ClientCreateSession</span>(<span class="var">me</span>,<span class="var">s</span>,<span class="var">sessionKey</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ11 class="occ">{11}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun">senc</span>(<span class="name">secretC</span>,<span class="var">sessionKey</span>))<br>
+) | (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ12 class="occ">{12}</a> <span class="keyword">!</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ13 class="occ">{13}</a> <span class="keyword">let</span> <span class="var">me_1</span>: <span class="type">host</span> = <span class="name">B</span> <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ14 class="occ">{14}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="var">srv_1</span>: <span class="type">host</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ15 class="occ">{15}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun"></span>(<span class="fun">client_hello</span>,<span class="var">me_1</span>,<span class="var">srv_1</span>,<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="var">me_1</span>))));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ16 class="occ">{16}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="fun"></span>(=<span class="fun">server_hello</span>,<span class="var">s_1</span>: <span class="type">host</span>,=<span class="var">me_1</span>,<span class="var">serverPubKey_1</span>: <span class="type">G</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ17 class="occ">{17}</a> <span class="keyword">if</span> (<span class="var">serverPubKey_1</span> <span class="fun">&lt;&gt;</span> <span class="fun">g</span>) <span class="keyword">then</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ18 class="occ">{18}</a> <span class="keyword">let</span> <span class="var">sessionKey_1</span>: <span class="type">G</span> = <span class="fun">exp</span>(<span class="var">serverPubKey_1</span>,<span class="fun">skOf</span>(<span class="var">me_1</span>)) <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ19 class="occ">{19}</a> <span class="keyword">event</span> <span class="fun">ClientCreateSession</span>(<span class="var">me_1</span>,<span class="var">s_1</span>,<span class="var">sessionKey_1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ20 class="occ">{20}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun">senc</span>(<span class="name">secretC</span>,<span class="var">sessionKey_1</span>))<br>
+) | (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ21 class="occ">{21}</a> <span class="keyword">!</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ22 class="occ">{22}</a> <span class="keyword">let</span> <span class="var">me_2</span>: <span class="type">host</span> = <span class="name">A</span> <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ23 class="occ">{23}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="fun"></span>(=<span class="fun">client_hello</span>,<span class="var">cl</span>: <span class="type">host</span>,=<span class="var">me_2</span>,<span class="var">clientPubKey</span>: <span class="type">G</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ24 class="occ">{24}</a> <span class="keyword">if</span> (<span class="var">clientPubKey</span> <span class="fun">&lt;&gt;</span> <span class="fun">g</span>) <span class="keyword">then</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ25 class="occ">{25}</a> <span class="keyword">let</span> <span class="var">sessionKey_2</span>: <span class="type">G</span> = <span class="fun">exp</span>(<span class="var">clientPubKey</span>,<span class="fun">skOf</span>(<span class="var">me_2</span>)) <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ26 class="occ">{26}</a> <span class="keyword">event</span> <span class="fun">ServerCreateSession</span>(<span class="var">me_2</span>,<span class="var">cl</span>,<span class="var">sessionKey_2</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ27 class="occ">{27}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun"></span>(<span class="fun">server_hello</span>,<span class="var">me_2</span>,<span class="var">cl</span>,<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="var">me_2</span>))));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ28 class="occ">{28}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun">senc</span>(<span class="name">secretS</span>,<span class="var">sessionKey_2</span>))<br>
+) | (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ29 class="occ">{29}</a> <span class="keyword">!</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ30 class="occ">{30}</a> <span class="keyword">let</span> <span class="var">me_3</span>: <span class="type">host</span> = <span class="name">B</span> <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ31 class="occ">{31}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="fun"></span>(=<span class="fun">client_hello</span>,<span class="var">cl_1</span>: <span class="type">host</span>,=<span class="var">me_3</span>,<span class="var">clientPubKey_1</span>: <span class="type">G</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ32 class="occ">{32}</a> <span class="keyword">if</span> (<span class="var">clientPubKey_1</span> <span class="fun">&lt;&gt;</span> <span class="fun">g</span>) <span class="keyword">then</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ33 class="occ">{33}</a> <span class="keyword">let</span> <span class="var">sessionKey_3</span>: <span class="type">G</span> = <span class="fun">exp</span>(<span class="var">clientPubKey_1</span>,<span class="fun">skOf</span>(<span class="var">me_3</span>)) <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ34 class="occ">{34}</a> <span class="keyword">event</span> <span class="fun">ServerCreateSession</span>(<span class="var">me_3</span>,<span class="var">cl_1</span>,<span class="var">sessionKey_3</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ35 class="occ">{35}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun"></span>(<span class="fun">server_hello</span>,<span class="var">me_3</span>,<span class="var">cl_1</span>,<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="var">me_3</span>))));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ36 class="occ">{36}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun">senc</span>(<span class="name">secretS</span>,<span class="var">sessionKey_3</span>))<br>
+)<br>
+<br>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: derivation for query 2</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>Explained derivation</H1>
+
+<ol>
+
+<li><a name=step1>The attacker has some term <span class="var">y</span>.<br>
+<span class="pred">attacker</span>(<span class="var">y</span>).<br>
+
+<li><a name=step2>The message <span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">A</span>[])) may be sent to the attacker at output <a href="process_1.html#occ1" target="process" class="occ">{1}</a>.<br>
+<span class="pred">attacker</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">A</span>[]))).<br>
+
+<li><a name=step3>By <a href="#step2">2</a>, the attacker may know <span class="fun">exp</span>(<span class="fun">g</span>,<span class="fun">skOf</span>(<span class="name">A</span>[])).<br>
+By <a href="#step1">1</a>, the attacker may know <span class="var">y</span>.<br>
+Using the function <span class="fun">exp</span> the attacker may obtain <span class="fun">exp</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>),<span class="fun">skOf</span>(<span class="name">A</span>[])).<br>
+<span class="pred">attacker</span>(<span class="fun">exp</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>),<span class="fun">skOf</span>(<span class="name">A</span>[]))).<br>
+
+<li><a name=step4>Using the function <span class="fun">g</span> the attacker may obtain <span class="fun">g</span>.<br>
+<span class="pred">attacker</span>(<span class="fun">g</span>).<br>
+
+<li><a name=step5>By <a href="#step4">4</a>, the attacker may know <span class="fun">g</span>.<br>
+By <a href="#step1">1</a>, the attacker may know <span class="var">y</span>.<br>
+Using the function <span class="fun">exp</span> the attacker may obtain <span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>).<br>
+<span class="pred">attacker</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>)).<br>
+
+<li><a name=step6>The attacker initially knows <span class="name">A</span>[].<br>
+<span class="pred">attacker</span>(<span class="name">A</span>[]).<br>
+
+<li><a name=step7>The attacker has some term <span class="var">cl_2</span>.<br>
+<span class="pred">attacker</span>(<span class="var">cl_2</span>).<br>
+
+<li><a name=step8>Using the function <span class="fun">client_hello</span> the attacker may obtain <span class="fun">client_hello</span>.<br>
+<span class="pred">attacker</span>(<span class="fun">client_hello</span>).<br>
+
+<li><a name=step9>By <a href="#step8">8</a>, the attacker may know <span class="fun">client_hello</span>.<br>
+By <a href="#step7">7</a>, the attacker may know <span class="var">cl_2</span>.<br>
+By <a href="#step6">6</a>, the attacker may know <span class="name">A</span>[].<br>
+By <a href="#step5">5</a>, the attacker may know <span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>).<br>
+Using the function <span class="fun">4-tuple</span> the attacker may obtain <span class="fun"></span>(<span class="fun">client_hello</span>,<span class="var">cl_2</span>,<span class="name">A</span>[],<span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>)).<br>
+<span class="pred">attacker</span>(<span class="fun"></span>(<span class="fun">client_hello</span>,<span class="var">cl_2</span>,<span class="name">A</span>[],<span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>))).<br>
+
+<li><a name=step10>The message <span class="fun"></span>(<span class="fun">client_hello</span>,<span class="var">cl_2</span>,<span class="name">A</span>[],<span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>)) that the attacker may have by <a href="#step9">9</a> may be received at input <a href="process_1.html#occ23" target="process" class="occ">{23}</a>.<br>
+We have <span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>) <span class="conn">&ne;</span> <span class="fun">g</span>.<br>
+So the message <span class="fun">senc</span>(<span class="name">secretS</span>[],<span class="fun">exp</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>),<span class="fun">skOf</span>(<span class="name">A</span>[]))) may be sent to the attacker at output <a href="process_1.html#occ28" target="process" class="occ">{28}</a>.<br>
+<span class="pred">attacker</span>(<span class="fun">senc</span>(<span class="name">secretS</span>[],<span class="fun">exp</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>),<span class="fun">skOf</span>(<span class="name">A</span>[])))).<br>
+
+<li><a name=step11>By <a href="#step10">10</a>, the attacker may know <span class="fun">senc</span>(<span class="name">secretS</span>[],<span class="fun">exp</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>),<span class="fun">skOf</span>(<span class="name">A</span>[]))).<br>
+By <a href="#step3">3</a>, the attacker may know <span class="fun">exp</span>(<span class="fun">exp</span>(<span class="fun">g</span>,<span class="var">y</span>),<span class="fun">skOf</span>(<span class="name">A</span>[])).<br>
+Using the function <span class="fun">sdec</span> the attacker may obtain <span class="name">secretS</span>[].<br>
+<span class="pred">attacker</span>(<span class="name">secretS</span>[]).<br>
+
+<li><a name=step12>By <a href="#step11">11</a>, <span class="pred">attacker</span>(<span class="name">secretS</span>[]).<br>
+The goal is reached, represented in the following fact:<br>
+<span class="pred">attacker</span>(<span class="name">secretS</span>[]).<br>
+
+</ol>
+</body>
+</html>
