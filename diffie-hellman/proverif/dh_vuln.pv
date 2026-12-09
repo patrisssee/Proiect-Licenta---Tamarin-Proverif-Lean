@@ -30,6 +30,7 @@ free A, B: host.
 fun skOf(host): exponent [private].
 
 (* doua secrete: daca atacatorul afla cheia de sesiune, le poate decripta *)
+(* numele exista global, dar atacatorul nu il cunoaste *)
 free secretC: bitstring [private].
 free secretS: bitstring [private].
 
@@ -53,11 +54,11 @@ query cl: host, s: host, k: G; event(ClientCreateSession(cl, s, k)).
 (* Clientul: trimite cheia lui publica, NEAUTENTIFICATA *)
 let Client(me: host) =
   in(c, srv: host);                                         (* cu ce server vorbeste *)
-  out(c, (client_hello, me, srv, exp(g, skOf(me))));
-  in(c, (=server_hello, s: host, =me, serverPubKey: G));    (* accepta ORICE cheie publica *)
-  if serverPubKey <> g then                                 (* respinge cheia trivial g (ca DH_neutral in Tamarin) *)
-  let sessionKey = exp(serverPubKey, skOf(me)) in
-  event ClientCreateSession(me, s, sessionKey);
+  out(c, (client_hello, me, srv, exp(g, skOf(me))));        (* mesajul 1: eticheta, numele lui, numele serverului, cheia publica g^c*)
+  in(c, (=server_hello, s: host, =me, serverPubKey: G));    (* accepta ORICE cheie publica, dar semnul '=' indica ca trebuie sa fie exact ce scrie *)
+  if serverPubKey <> g then                                 (* respinge cheia trivial g (ca NotG in Tamarin) *)
+  let sessionKey = exp(serverPubKey, skOf(me)) in           (* calculeaza cheia de sesiune*)
+  event ClientCreateSession(me, s, sessionKey);             (* marcheaza evenimentul*)
   out(c, senc(secretC, sessionKey)).                        (* foloseste cheia *)
 
 (* Serverul: accepta orice cheie publica primita, fara sa verifice ca e a clientului *)
@@ -69,7 +70,7 @@ let Server(me: host) =
   out(c, (server_hello, me, cl, exp(g, skOf(me))));
   out(c, senc(secretS, sessionKey)).                        (* foloseste cheia *)
 
-process
+process (* procesul principal *)
   out(c, exp(g, skOf(A)));                                  (* cheile publice sunt publice *)
   out(c, exp(g, skOf(B)));
   ( (!Client(A)) | (!Client(B)) | (!Server(A)) | (!Server(B)) )
