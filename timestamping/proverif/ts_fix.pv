@@ -3,12 +3,7 @@
    VARIANTA CORECTATA: clientul pune in cerere un nonce proaspat n, TSA il include
    in marca semnata, iar clientul verifica faptul ca nonce-ul din raspuns e al lui:
      cerere: (h(d), n)      marca: tok = sign((h(d), t, n), skTSA)
-   O marca veche contine alt nonce, deci nu mai poate fi reluata.
-
-   Rulare:  proverif tsp_fix.pv
-   Rezultat obtinut:
-     freshness: true   (proprietate demonstrata)
-     sanitate:  false  (clientul poate accepta o marca, deci modelul e executabil) *)
+   O marca veche contine alt nonce, deci nu mai poate fi reluata. *)
 
 (* canalul public, controlat de atacatorul Dolev-Yao *)
 free c: channel.
@@ -16,7 +11,7 @@ free c: channel.
 (* tipuri *)
 type skey.   (* cheie privata *)
 type pkey.   (* cheie publica *)
-type time.   (* valoarea de timp din marca temporala *)
+type tstamp.   (* valoarea de timp din marca temporala *)
 type era.    (* perioada: sesiunea veche (faza 0) sau cererea noua (faza 1) *)
 
 (* ProVerif nu are ceas: ordinea in timp o modelez cu faze.
@@ -36,15 +31,15 @@ free skTSA: skey [private].
 
 (* evenimente *)
 event ClientRequest(bitstring, bitstring).          (* ClientRequest(sid, d): clientul cere o marca pentru d *)
-event Stamp(bitstring, time, era).                  (* Stamp(x, t, e): TSA emite marca pentru x cu timpul t, in perioada e *)
-event ClientAccepts(bitstring, bitstring, time, era). (* ClientAccepts(sid, d, t, e): clientul accepta marca, in perioada e *)
+event Stamp(bitstring, tstamp, era).                  (* Stamp(x, t, e): TSA emite marca pentru x cu timpul t, in perioada e *)
+event ClientAccepts(bitstring, bitstring, tstamp, era). (* ClientAccepts(sid, d, t, e): clientul accepta marca, in perioada e *)
 
 (* Proprietatea de securitate (prospetimea raspunsului): aceeasi ca in varianta vulnerabila. *)
-query sid: bitstring, d: bitstring, t: time, e: era;
+query sid: bitstring, d: bitstring, t: tstamp, e: era;
   event(ClientAccepts(sid, d, t, e)) ==> event(Stamp(h(d), t, e)).
 
 (* Sanitate: clientul poate accepta o marca in faza noua. ProVerif trebuie sa raspunda "false". *)
-query sid: bitstring, d: bitstring, t: time; event(ClientAccepts(sid, d, t, eNew)).
+query sid: bitstring, d: bitstring, t: tstamp; event(ClientAccepts(sid, d, t, eNew)).
 
 (* Clientul: cere o marca pentru documentul d, cu un nonce nou *)
 let Client(e: era) =
@@ -53,14 +48,14 @@ let Client(e: era) =
   new n: bitstring;                                      (* (!!! fixul) nonce nou *)
   event ClientRequest(sid, d);
   out(c, (h(d), n));                                     (* (!!! fixul) nonce in cerere *)
-  in(c, (=h(d), t: time, =n, tok: bitstring));           (* (!!! fixul) accepta doar nonce-ul LUI *)
+  in(c, (=h(d), t: tstamp, =n, tok: bitstring));           (* (!!! fixul) accepta doar nonce-ul LUI *)
   if checksign(tok, pk(skTSA)) = (h(d), t, n) then       (* (!!! fixul) marca acopera si nonce-ul *)
   event ClientAccepts(sid, d, t, e).
 
 (* TSA: include nonce-ul primit in marca semnata *)
 let TSA(e: era) =
   in(c, (x: bitstring, n: bitstring));
-  new t: time;
+  new t: tstamp;
   event Stamp(x, t, e);
   out(c, (x, t, n, sign((x, t, n), skTSA))).             (* (!!! fixul) nonce in marca *)
 

@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: process 0</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>Process 0 (the initial process)</H1>
+<a name=occ1 class="occ">{1}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun">pk</span>(<span class="name">skTSA</span>));<br>
+(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ2 class="occ">{2}</a> <span class="keyword">!</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ3 class="occ">{3}</a> <span class="keyword">let</span> <span class="var">e</span>: <span class="type">era</span> = <span class="fun">eOld</span> <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ4 class="occ">{4}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="var">d</span>: <span class="type">bitstring</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ5 class="occ">{5}</a> <span class="keyword">new</span> <span class="name">sid_1</span>: <span class="type">bitstring</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ6 class="occ">{6}</a> <span class="keyword">event</span> <span class="fun">ClientRequest</span>(<span class="name">sid_1</span>,<span class="var">d</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ7 class="occ">{7}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun">h</span>(<span class="var">d</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ8 class="occ">{8}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="fun"></span>(=<span class="fun">h</span>(<span class="var">d</span>),<span class="var">t</span>: <span class="type">tstamp</span>,<span class="var">tok</span>: <span class="type">bitstring</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ9 class="occ">{9}</a> <span class="keyword">if</span> (<span class="fun">checksign</span>(<span class="var">tok</span>,<span class="fun">pk</span>(<span class="name">skTSA</span>)) <span class="fun">=</span> <span class="fun"></span>(<span class="fun">h</span>(<span class="var">d</span>),<span class="var">t</span>)) <span class="keyword">then</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ10 class="occ">{10}</a> <span class="keyword">event</span> <span class="fun">ClientAccepts</span>(<span class="name">sid_1</span>,<span class="var">d</span>,<span class="var">t</span>,<span class="var">e</span>)<br>
+) | (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ11 class="occ">{11}</a> <span class="keyword">!</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ12 class="occ">{12}</a> <span class="keyword">let</span> <span class="var">e_1</span>: <span class="type">era</span> = <span class="fun">eOld</span> <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ13 class="occ">{13}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="var">x</span>: <span class="type">bitstring</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ14 class="occ">{14}</a> <span class="keyword">new</span> <span class="name">t_1</span>: <span class="type">tstamp</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ15 class="occ">{15}</a> <span class="keyword">event</span> <span class="fun">Stamp</span>(<span class="var">x</span>,<span class="name">t_1</span>,<span class="var">e_1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ16 class="occ">{16}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun"></span>(<span class="var">x</span>,<span class="name">t_1</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="var">x</span>,<span class="name">t_1</span>),<span class="name">skTSA</span>)))<br>
+) | (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ17 class="occ">{17}</a> <span class="keyword">phase</span> 1;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ18 class="occ">{18}</a> <span class="keyword">!</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ19 class="occ">{19}</a> <span class="keyword">let</span> <span class="var">e_2</span>: <span class="type">era</span> = <span class="fun">eNew</span> <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ20 class="occ">{20}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="var">d_1</span>: <span class="type">bitstring</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ21 class="occ">{21}</a> <span class="keyword">new</span> <span class="name">sid_2</span>: <span class="type">bitstring</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ22 class="occ">{22}</a> <span class="keyword">event</span> <span class="fun">ClientRequest</span>(<span class="name">sid_2</span>,<span class="var">d_1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ23 class="occ">{23}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun">h</span>(<span class="var">d_1</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ24 class="occ">{24}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="fun"></span>(=<span class="fun">h</span>(<span class="var">d_1</span>),<span class="var">t_2</span>: <span class="type">tstamp</span>,<span class="var">tok_1</span>: <span class="type">bitstring</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ25 class="occ">{25}</a> <span class="keyword">if</span> (<span class="fun">checksign</span>(<span class="var">tok_1</span>,<span class="fun">pk</span>(<span class="name">skTSA</span>)) <span class="fun">=</span> <span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_1</span>),<span class="var">t_2</span>)) <span class="keyword">then</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ26 class="occ">{26}</a> <span class="keyword">event</span> <span class="fun">ClientAccepts</span>(<span class="name">sid_2</span>,<span class="var">d_1</span>,<span class="var">t_2</span>,<span class="var">e_2</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;) | (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ27 class="occ">{27}</a> <span class="keyword">!</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ28 class="occ">{28}</a> <span class="keyword">let</span> <span class="var">e_3</span>: <span class="type">era</span> = <span class="fun">eNew</span> <span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ29 class="occ">{29}</a> <span class="keyword">in</span>(<span class="name">c</span>, <span class="var">x_1</span>: <span class="type">bitstring</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ30 class="occ">{30}</a> <span class="keyword">new</span> <span class="name">t_3</span>: <span class="type">tstamp</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ31 class="occ">{31}</a> <span class="keyword">event</span> <span class="fun">Stamp</span>(<span class="var">x_1</span>,<span class="name">t_3</span>,<span class="var">e_3</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a name=occ32 class="occ">{32}</a> <span class="keyword">out</span>(<span class="name">c</span>, <span class="fun"></span>(<span class="var">x_1</span>,<span class="name">t_3</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="var">x_1</span>,<span class="name">t_3</span>),<span class="name">skTSA</span>)))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;)<br>
+)<br>
+<br>
+</body>
+</html>

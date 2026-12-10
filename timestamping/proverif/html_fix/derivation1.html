@@ -1,0 +1,34 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: derivation for query 1</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>Derivation</H1>
+Abbreviations:
+<ul>
+
+<li><span class="var">sid_3</span> <span class="conn">=</span> <span class="name">sid_2</span>[d_1 = <span class="var">d_2</span>,!1 = <span class="var">@sid</span>]
+<li><span class="var">n_4</span> <span class="conn">=</span> <span class="name">n_2</span>[d_1 = <span class="var">d_2</span>,!1 = <span class="var">@sid</span>]
+<li><span class="var">t_4</span> <span class="conn">=</span> <span class="name">t_3</span>[n_3 = <span class="var">n_4</span>,x_1 = <span class="fun">h</span>(<span class="var">d_2</span>),!1 = <span class="var">@sid_1</span>]
+</ul>
+goal  <span class="pred">event</span>(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="clauses2.html#clause62" target="clauses">clause 62</a> <span class="pred">event</span>(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;apply <span class="fun">4-tuple</span> <span class="pred">attacker_p1</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="var">n_4</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="var">n_4</span>),<span class="name">skTSA</span>[])))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;duplicate <span class="pred">attacker_p1</span>(<span class="fun">h</span>(<span class="var">d_2</span>))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;apply <span class="fun">2-proj-4-tuple</span> <span class="pred">attacker_p1</span>(<span class="var">t_4</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;duplicate <span class="pred">attacker_p1</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="var">n_4</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="var">n_4</span>),<span class="name">skTSA</span>[])))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;duplicate <span class="pred">attacker_p1</span>(<span class="var">n_4</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;apply <span class="fun">4-proj-4-tuple</span> <span class="pred">attacker_p1</span>(<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="var">n_4</span>),<span class="name">skTSA</span>[]))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="clauses2.html#clause63" target="clauses">clause 63</a> <span class="pred">attacker_p1</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="var">n_4</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="var">n_4</span>),<span class="name">skTSA</span>[])))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;apply <span class="fun">2-tuple</span> <span class="pred">attacker_p1</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">n_4</span>))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="clauses2.html#clause29" target="clauses">clause 29</a> <span class="pred">attacker_p1</span>(<span class="fun">h</span>(<span class="var">d_2</span>))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;duplicate <span class="pred">attacker_p1</span>(<span class="var">d_2</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;apply <span class="fun">2-proj-2-tuple</span> <span class="pred">attacker_p1</span>(<span class="var">n_4</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="clauses2.html#clause61" target="clauses">clause 61</a> <span class="pred">attacker_p1</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">n_4</span>))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;duplicate <span class="pred">attacker_p1</span>(<span class="var">d_2</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hypothesis <span class="pred">attacker_p1</span>(<span class="var">d_2</span>)<br>
+</body>
+</html>

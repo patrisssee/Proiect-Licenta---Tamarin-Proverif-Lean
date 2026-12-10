@@ -1,25 +1,20 @@
-(* ATAC PE PROTOCOLUL DE TIMESTAMPING - REPLAY AL RASPUNSULUI TSA
+(* ATAC PE PROTOCOLUL DE TIMESTAMPING (RFC 3161, TSP) - REPLAY AL RASPUNSULUI TSA
 
-Scenariu:
-- Clientul C vrea o marca temporala pentru documentul d: trimite TSA hash-ul h(d).
-- TSA raspunde cu marca: tok = sign((h(d), t), skTSA), unde t = timpul curent.
-- Protocolul ruleaza peste HTTP simplu (fara HTTPS), deci atacatorul poate
-    intercepta, retine si retrimite raspunsuri.
+   Scenariu:
+   - Clientul C vrea o marca temporala pentru documentul d: trimite TSA hash-ul h(d).
+   - TSA raspunde cu marca: tok = sign((h(d), t), skTSA), unde t = timpul curent.
+   - Protocolul ruleaza peste HTTP simplu (fara HTTPS), deci atacatorul poate
+     intercepta, retine si retrimite raspunsuri.
 
-VARIANTA VULNERABILA: cererea NU contine nonce
-
-   Rulare:  proverif tsp_vuln.pv
-   Rezultat obtinut:
-     freshness: false  (atac gasit: replay)
-     sanitate:  false  (clientul poate accepta o marca, deci modelul e executabil) *)
-
+   VARIANTA VULNERABILA: cererea NU contine nonce (in RFC 3161 nonce-ul e optional).*)
+   
 (* canalul public, controlat de atacatorul Dolev-Yao *)
 free c: channel.
 
 (* tipuri *)
 type skey.   (* cheie privata *)
 type pkey.   (* cheie publica *)
-type time.   (* valoarea de timp din marca temporala *)
+type tstamp.   (* valoarea de timp din marca temporala *)
 type era.    (* perioada: sesiunea veche (faza 0) sau cererea noua (faza 1) *)
 
 (* ProVerif nu are ceas: ordinea in timp o modelez cu faze.
@@ -39,17 +34,17 @@ free skTSA: skey [private].
 
 (* evenimente *)
 event ClientRequest(bitstring, bitstring).          (* ClientRequest(sid, d): clientul cere o marca pentru d *)
-event Stamp(bitstring, time, era).                  (* Stamp(x, t, e): TSA emite marca pentru x cu timpul t, in perioada e *)
-event ClientAccepts(bitstring, bitstring, time, era). (* ClientAccepts(sid, d, t, e): clientul accepta marca, in perioada e *)
+event Stamp(bitstring, tstamp, era).                  (* Stamp(x, t, e): TSA emite marca pentru x cu timpul t, in perioada e *)
+event ClientAccepts(bitstring, bitstring, tstamp, era). (* ClientAccepts(sid, d, t, e): clientul accepta marca, in perioada e *)
 
 (* Proprietatea de securitate (prospetimea raspunsului):
    daca clientul accepta, in perioada e, marca cu timpul t, atunci TSA a emis-o
    in ACEEASI perioada e, adica nu e o marca veche reluata din faza anterioara. *)
-query sid: bitstring, d: bitstring, t: time, e: era;
+query sid: bitstring, d: bitstring, t: tstamp, e: era;
   event(ClientAccepts(sid, d, t, e)) ==> event(Stamp(h(d), t, e)).
 
 (* Sanitate: clientul poate accepta o marca in faza noua. ProVerif trebuie sa raspunda "false". *)
-query sid: bitstring, d: bitstring, t: time; event(ClientAccepts(sid, d, t, eNew)).
+query sid: bitstring, d: bitstring, t: tstamp; event(ClientAccepts(sid, d, t, eNew)).
 
 (* Clientul: cere o marca pentru documentul d si accepta orice marca valida pentru h(d) *)
 let Client(e: era) =
@@ -57,14 +52,14 @@ let Client(e: era) =
   new sid: bitstring;                                    (* o sesiune noua *)
   event ClientRequest(sid, d);
   out(c, h(d));                                          (* cererea: DOAR hash-ul *)
-  in(c, (=h(d), t: time, tok: bitstring));
+  in(c, (=h(d), t: tstamp, tok: bitstring));
   if checksign(tok, pk(skTSA)) = (h(d), t) then          (* marca semnata de TSA, pe h(d) *)
   event ClientAccepts(sid, d, t, e).
 
 (* TSA: marcheaza orice hash primit, cu timpul curent *)
 let TSA(e: era) =
   in(c, x: bitstring);
-  new t: time;
+  new t: tstamp;
   event Stamp(x, t, e);
   out(c, (x, t, sign((x, t), skTSA))).
 

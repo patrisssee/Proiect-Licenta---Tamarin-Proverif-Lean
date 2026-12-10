@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: main result page</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>ProVerif results</H1>
+<A HREF="process_0.html" TARGET="process">Process 0</A> (that is, the initial process)<br>
+<UL>
+<LI><A HREF="process_1.html" TARGET="process">Process 1</A> (that is, <A HREF="process_0.html" TARGET="process">process 0</A>, with let moved downwards)<br>
+<UL> <LI><span class="query">Query event(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="var">e_4</span>)) <span class="conn">==&gt;</span> event(<span class="fun">Stamp</span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="var">e_4</span>)) in <A HREF="process_1.html" TARGET="process">process 1</A>.<br>
+</span>
+<A HREF="clauses1.html" TARGET="clauses">Clauses</A><br>
+<A HREF="compclauses1.html">Completed clauses</A><br>
+<UL>
+<LI>goal reachable: <span class="pred">b-event</span>(<span class="fun">Stamp</span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="fun">eOld</span>)) <span class="conn">&amp;&amp;</span> <span class="pred">attacker</span>(<span class="var">d_2</span>) <span class="conn">&amp;&amp;</span> <span class="pred">attacker_p1</span>(<span class="var">d_2</span>) <span class="conn">-&gt;</span> <span class="pred">event</span>(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>))<br>
+Abbreviations:
+<ul>
+
+<li><span class="var">sid_3</span> <span class="conn">=</span> <span class="name">sid_2</span>[d_1 = <span class="var">d_2</span>,!1 = <span class="var">@sid</span>]
+<li><span class="var">t_4</span> <span class="conn">=</span> <span class="name">t_1</span>[x = <span class="fun">h</span>(<span class="var">d_2</span>),!1 = <span class="var">@sid_1</span>]
+</ul>
+<A HREF="derivation1.html">Derivation</A> <A HREF="derivationexplained1.html">Explained derivation</A><br>
+<A HREF="unifyDeriv1.html" TARGET="unifderiv">Unify derivation</A><br>
+<A HREF="trace1.html">Trace</A><br>
+<A HREF="trace1.pdf">Trace graph</A><br>
+</UL>
+<span class="result">RESULT event(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="var">e_4</span>)) <span class="conn">==&gt;</span> event(<span class="fun">Stamp</span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="var">e_4</span>)) is <span class="falseresult">false</span>.</span><br>
+<LI><span class="query">Query <span class="keyword">not </span>event(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>)) in <A HREF="process_1.html" TARGET="process">process 1</A>.<br>
+</span>
+<A HREF="clauses2.html" TARGET="clauses">Clauses</A><br>
+<A HREF="compclauses2.html">Completed clauses</A><br>
+<UL>
+<LI>goal reachable: <span class="pred">attacker_p1</span>(<span class="var">d_2</span>) <span class="conn">-&gt;</span> <span class="pred">event</span>(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>))<br>
+Abbreviations:
+<ul>
+
+<li><span class="var">sid_3</span> <span class="conn">=</span> <span class="name">sid_2</span>[d_1 = <span class="var">d_2</span>,!1 = <span class="var">@sid</span>]
+<li><span class="var">t_4</span> <span class="conn">=</span> <span class="name">t_3</span>[x_1 = <span class="fun">h</span>(<span class="var">d_2</span>),!1 = <span class="var">@sid_1</span>]
+</ul>
+<A HREF="derivation2.html">Derivation</A> <A HREF="derivationexplained2.html">Explained derivation</A><br>
+<A HREF="unifyDeriv2.html" TARGET="unifderiv">Unify derivation</A><br>
+<A HREF="trace2.html">Trace</A><br>
+<A HREF="trace2.pdf">Trace graph</A><br>
+</UL>
+<span class="result">RESULT <span class="keyword">not </span>event(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>)) is <span class="falseresult">false</span>.</span><br>
+</UL> </UL>
+<br>
+<HR>
+<H2>Verification summary:</H2>
+<UL>
+<LI>Query event(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="var">e_4</span>)) <span class="conn">==&gt;</span> event(<span class="fun">Stamp</span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="var">e_4</span>)) is <span class="falseresult">false</span>.
+<LI>Query <span class="keyword">not </span>event(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>)) is <span class="falseresult">false</span>.
+</UL><HR>
+</body>
+</html>

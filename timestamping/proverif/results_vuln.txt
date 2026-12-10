@@ -1,0 +1,268 @@
+File "ts_vuln.pv", line 57, characters 7-9:
+Warning: identifier sid rebound.
+Process 0 (that is, the initial process):
+{1}out(c, pk(skTSA));
+(
+    {2}!
+    {3}let e: era = eOld in
+    {4}in(c, d: bitstring);
+    {5}new sid_1: bitstring;
+    {6}event ClientRequest(sid_1,d);
+    {7}out(c, h(d));
+    {8}in(c, (=h(d),t: tstamp,tok: bitstring));
+    {9}if (checksign(tok,pk(skTSA)) = (h(d),t)) then
+    {10}event ClientAccepts(sid_1,d,t,e)
+) | (
+    {11}!
+    {12}let e_1: era = eOld in
+    {13}in(c, x: bitstring);
+    {14}new t_1: tstamp;
+    {15}event Stamp(x,t_1,e_1);
+    {16}out(c, (x,t_1,sign((x,t_1),skTSA)))
+) | (
+    {17}phase 1;
+    (
+        {18}!
+        {19}let e_2: era = eNew in
+        {20}in(c, d_1: bitstring);
+        {21}new sid_2: bitstring;
+        {22}event ClientRequest(sid_2,d_1);
+        {23}out(c, h(d_1));
+        {24}in(c, (=h(d_1),t_2: tstamp,tok_1: bitstring));
+        {25}if (checksign(tok_1,pk(skTSA)) = (h(d_1),t_2)) then
+        {26}event ClientAccepts(sid_2,d_1,t_2,e_2)
+    ) | (
+        {27}!
+        {28}let e_3: era = eNew in
+        {29}in(c, x_1: bitstring);
+        {30}new t_3: tstamp;
+        {31}event Stamp(x_1,t_3,e_3);
+        {32}out(c, (x_1,t_3,sign((x_1,t_3),skTSA)))
+    )
+)
+
+File "ts_vuln.pv", line 48, characters 7-9:
+Warning: identifier sid rebound.
+File "ts_vuln.pv", line 52, characters 7-9:
+Warning: identifier sid rebound.
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}out(c, pk(skTSA));
+(
+    {2}!
+    {4}in(c, d: bitstring);
+    {5}new sid_1: bitstring;
+    {6}event ClientRequest(sid_1,d);
+    {7}out(c, h(d));
+    {8}in(c, (=h(d),t: tstamp,tok: bitstring));
+    {9}if (checksign(tok,pk(skTSA)) = (h(d),t)) then
+    {3}let e: era = eOld in
+    {10}event ClientAccepts(sid_1,d,t,e)
+) | (
+    {11}!
+    {13}in(c, x: bitstring);
+    {14}new t_1: tstamp;
+    {12}let e_1: era = eOld in
+    {15}event Stamp(x,t_1,e_1);
+    {16}out(c, (x,t_1,sign((x,t_1),skTSA)))
+) | (
+    {17}phase 1;
+    (
+        {18}!
+        {20}in(c, d_1: bitstring);
+        {21}new sid_2: bitstring;
+        {22}event ClientRequest(sid_2,d_1);
+        {23}out(c, h(d_1));
+        {24}in(c, (=h(d_1),t_2: tstamp,tok_1: bitstring));
+        {25}if (checksign(tok_1,pk(skTSA)) = (h(d_1),t_2)) then
+        {19}let e_2: era = eNew in
+        {26}event ClientAccepts(sid_2,d_1,t_2,e_2)
+    ) | (
+        {27}!
+        {29}in(c, x_1: bitstring);
+        {30}new t_3: tstamp;
+        {28}let e_3: era = eNew in
+        {31}event Stamp(x_1,t_3,e_3);
+        {32}out(c, (x_1,t_3,sign((x_1,t_3),skTSA)))
+    )
+)
+
+-- Query event(ClientAccepts(sid_3,d_2,t_4,e_4)) ==> event(Stamp(h(d_2),t_4,e_4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(ClientAccepts(sid_3,d_2,t_4,e_4)) ==> event(Stamp(h(d_2),t_4,e_4))
+goal reachable: b-event(Stamp(h(d_2),t_4,eOld)) && attacker(d_2) && attacker_p1(d_2) -> event(ClientAccepts(sid_3,d_2,t_4,eNew))
+Abbreviations:
+sid_3 = sid_2[d_1 = d_2,!1 = @sid]
+t_4 = t_1[x = h(d_2),!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+sid_3 = sid_2[d_1 = d_2,!1 = @sid]
+t_4 = t_1[x = h(d_2),!1 = @sid_1]
+
+1. We assume as hypothesis that
+attacker_p1(d_2).
+
+2. We assume as hypothesis that
+attacker(d_2).
+
+3. By 2, the attacker may know d_2.
+Using the function h the attacker may obtain h(d_2).
+attacker(h(d_2)).
+
+4. The message h(d_2) that the attacker may have by 3 may be received at input {13}.
+The event Stamp(h(d_2),t_4,eOld) may be executed at {15}.
+So the message (h(d_2),t_4,sign((h(d_2),t_4),skTSA[])) may be sent to the attacker at output {16}.
+attacker((h(d_2),t_4,sign((h(d_2),t_4),skTSA[]))).
+
+5. By 4, the attacker may know (h(d_2),t_4,sign((h(d_2),t_4),skTSA[])).
+Using the function 3-proj-3-tuple the attacker may obtain sign((h(d_2),t_4),skTSA[]).
+attacker(sign((h(d_2),t_4),skTSA[])).
+
+6. By 5, the attacker may know sign((h(d_2),t_4),skTSA[]).
+So the attacker may know sign((h(d_2),t_4),skTSA[]) in phase 1.
+attacker_p1(sign((h(d_2),t_4),skTSA[])).
+
+7. By 4, the attacker may know (h(d_2),t_4,sign((h(d_2),t_4),skTSA[])).
+Using the function 2-proj-3-tuple the attacker may obtain t_4.
+attacker(t_4).
+
+8. By 7, the attacker may know t_4.
+So the attacker may know t_4 in phase 1.
+attacker_p1(t_4).
+
+9. By 1, the attacker may know d_2 in phase 1.
+Using the function h the attacker may obtain h(d_2) in phase 1.
+attacker_p1(h(d_2)).
+
+10. By 9, the attacker may know h(d_2) in phase 1.
+By 8, the attacker may know t_4 in phase 1.
+By 6, the attacker may know sign((h(d_2),t_4),skTSA[]) in phase 1.
+Using the function 3-tuple the attacker may obtain (h(d_2),t_4,sign((h(d_2),t_4),skTSA[])) in phase 1.
+attacker_p1((h(d_2),t_4,sign((h(d_2),t_4),skTSA[]))).
+
+11. The message d_2 that the attacker may have in phase 1 by 1 may be received at input {20}.
+The message (h(d_2),t_4,sign((h(d_2),t_4),skTSA[])) that the attacker may have in phase 1 by 10 may be received at input {24}.
+So event ClientAccepts(sid_3,d_2,t_4,eNew) may be executed at {26}.
+event(ClientAccepts(sid_3,d_2,t_4,eNew)).
+
+12. By 11, event(ClientAccepts(sid_3,d_2,t_4,eNew)).
+The goal is reached, represented in the following fact:
+event(ClientAccepts(sid_3,d_2,t_4,eNew)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+out(c, ~M) with ~M = pk(skTSA) at {1}
+
+in(c, h(a)) at {13} in copy a_1
+
+new t_1: tstamp creating t_5 at {14} in copy a_1
+
+event Stamp(h(a),t_5,eOld) at {15} in copy a_1
+
+out(c, (~M_1,~M_2,~M_3)) with ~M_1 = h(a), ~M_2 = t_5, ~M_3 = sign((h(a),t_5),skTSA) at {16} in copy a_1
+
+in(c, a) at {20} in copy a_2
+
+new sid_2: bitstring creating sid_4 at {21} in copy a_2
+
+event ClientRequest(sid_4,a) at {22} in copy a_2
+
+out(c, ~M_4) with ~M_4 = h(a) at {23} in copy a_2
+
+in(c, (h(a),~M_2,~M_3)) with ~M_2 = t_5, ~M_3 = sign((h(a),t_5),skTSA) at {24} in copy a_2
+
+event ClientAccepts(sid_4,a,t_5,eNew) at {26} in copy a_2 (goal)
+
+The event ClientAccepts(sid_4,a,t_5,eNew) is executed at {26} in copy a_2.
+A trace has been found.
+RESULT event(ClientAccepts(sid_3,d_2,t_4,e_4)) ==> event(Stamp(h(d_2),t_4,e_4)) is false.
+-- Query not event(ClientAccepts(sid_3,d_2,t_4,eNew)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(ClientAccepts(sid_3,d_2,t_4,eNew))
+goal reachable: attacker_p1(d_2) -> event(ClientAccepts(sid_3,d_2,t_4,eNew))
+Abbreviations:
+sid_3 = sid_2[d_1 = d_2,!1 = @sid]
+t_4 = t_3[x_1 = h(d_2),!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+sid_3 = sid_2[d_1 = d_2,!1 = @sid]
+t_4 = t_3[x_1 = h(d_2),!1 = @sid_1]
+
+1. We assume as hypothesis that
+attacker_p1(d_2).
+
+2. By 1, the attacker may know d_2 in phase 1.
+Using the function h the attacker may obtain h(d_2) in phase 1.
+attacker_p1(h(d_2)).
+
+3. The message h(d_2) that the attacker may have in phase 1 by 2 may be received at input {29}.
+So the message (h(d_2),t_4,sign((h(d_2),t_4),skTSA[])) may be sent to the attacker in phase 1 at output {32}.
+attacker_p1((h(d_2),t_4,sign((h(d_2),t_4),skTSA[]))).
+
+4. By 3, the attacker may know (h(d_2),t_4,sign((h(d_2),t_4),skTSA[])) in phase 1.
+Using the function 3-proj-3-tuple the attacker may obtain sign((h(d_2),t_4),skTSA[]) in phase 1.
+attacker_p1(sign((h(d_2),t_4),skTSA[])).
+
+5. By 3, the attacker may know (h(d_2),t_4,sign((h(d_2),t_4),skTSA[])) in phase 1.
+Using the function 2-proj-3-tuple the attacker may obtain t_4 in phase 1.
+attacker_p1(t_4).
+
+6. By 2, the attacker may know h(d_2) in phase 1.
+By 5, the attacker may know t_4 in phase 1.
+By 4, the attacker may know sign((h(d_2),t_4),skTSA[]) in phase 1.
+Using the function 3-tuple the attacker may obtain (h(d_2),t_4,sign((h(d_2),t_4),skTSA[])) in phase 1.
+attacker_p1((h(d_2),t_4,sign((h(d_2),t_4),skTSA[]))).
+
+7. The message d_2 that the attacker may have in phase 1 by 1 may be received at input {20}.
+The message (h(d_2),t_4,sign((h(d_2),t_4),skTSA[])) that the attacker may have in phase 1 by 6 may be received at input {24}.
+So event ClientAccepts(sid_3,d_2,t_4,eNew) may be executed at {26}.
+event(ClientAccepts(sid_3,d_2,t_4,eNew)).
+
+8. By 7, event(ClientAccepts(sid_3,d_2,t_4,eNew)).
+The goal is reached, represented in the following fact:
+event(ClientAccepts(sid_3,d_2,t_4,eNew)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+out(c, ~M) with ~M = pk(skTSA) at {1}
+
+in(c, a) at {20} in copy a_1
+
+new sid_2: bitstring creating sid_4 at {21} in copy a_1
+
+event ClientRequest(sid_4,a) at {22} in copy a_1
+
+out(c, ~M_1) with ~M_1 = h(a) at {23} in copy a_1
+
+in(c, h(a)) at {29} in copy a_2
+
+new t_3: tstamp creating t_5 at {30} in copy a_2
+
+event Stamp(h(a),t_5,eNew) at {31} in copy a_2
+
+out(c, (~M_2,~M_3,~M_4)) with ~M_2 = h(a), ~M_3 = t_5, ~M_4 = sign((h(a),t_5),skTSA) at {32} in copy a_2
+
+in(c, (h(a),~M_3,~M_4)) with ~M_3 = t_5, ~M_4 = sign((h(a),t_5),skTSA) at {24} in copy a_1
+
+event ClientAccepts(sid_4,a,t_5,eNew) at {26} in copy a_1 (goal)
+
+The event ClientAccepts(sid_4,a,t_5,eNew) is executed at {26} in copy a_1.
+A trace has been found.
+RESULT not event(ClientAccepts(sid_3,d_2,t_4,eNew)) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(ClientAccepts(sid_3,d_2,t_4,e_4)) ==> event(Stamp(h(d_2),t_4,e_4)) is false.
+
+Query not event(ClientAccepts(sid_3,d_2,t_4,eNew)) is false.
+
+--------------------------------------------------------------
+

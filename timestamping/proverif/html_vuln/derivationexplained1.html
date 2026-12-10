@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: derivation for query 1</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>Explained derivation</H1>
+Abbreviations:
+<ul>
+
+<li><span class="var">sid_3</span> <span class="conn">=</span> <span class="name">sid_2</span>[d_1 = <span class="var">d_2</span>,!1 = <span class="var">@sid</span>]
+<li><span class="var">t_4</span> <span class="conn">=</span> <span class="name">t_1</span>[x = <span class="fun">h</span>(<span class="var">d_2</span>),!1 = <span class="var">@sid_1</span>]
+</ul>
+
+<ol>
+
+<li><a name=step1>We assume as hypothesis that<br>
+<span class="pred">attacker_p1</span>(<span class="var">d_2</span>).<br>
+
+<li><a name=step2>We assume as hypothesis that<br>
+<span class="pred">attacker</span>(<span class="var">d_2</span>).<br>
+
+<li><a name=step3>By <a href="#step2">2</a>, the attacker may know <span class="var">d_2</span>.<br>
+Using the function <span class="fun">h</span> the attacker may obtain <span class="fun">h</span>(<span class="var">d_2</span>).<br>
+<span class="pred">attacker</span>(<span class="fun">h</span>(<span class="var">d_2</span>)).<br>
+
+<li><a name=step4>The message <span class="fun">h</span>(<span class="var">d_2</span>) that the attacker may have by <a href="#step3">3</a> may be received at input <a href="process_1.html#occ13" target="process" class="occ">{13}</a>.<br>
+The event <span class="fun">Stamp</span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="fun">eOld</span>) may be executed at <a href="process_1.html#occ15" target="process" class="occ">{15}</a>.<br>
+So the message <span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[])) may be sent to the attacker at output <a href="process_1.html#occ16" target="process" class="occ">{16}</a>.<br>
+<span class="pred">attacker</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[]))).<br>
+
+<li><a name=step5>By <a href="#step4">4</a>, the attacker may know <span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[])).<br>
+Using the function <span class="fun">3-proj-3-tuple</span> the attacker may obtain <span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[]).<br>
+<span class="pred">attacker</span>(<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[])).<br>
+
+<li><a name=step6>By <a href="#step5">5</a>, the attacker may know <span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[]).<br>
+So the attacker may know <span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[]) in phase 1.<br>
+<span class="pred">attacker_p1</span>(<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[])).<br>
+
+<li><a name=step7>By <a href="#step4">4</a>, the attacker may know <span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[])).<br>
+Using the function <span class="fun">2-proj-3-tuple</span> the attacker may obtain <span class="var">t_4</span>.<br>
+<span class="pred">attacker</span>(<span class="var">t_4</span>).<br>
+
+<li><a name=step8>By <a href="#step7">7</a>, the attacker may know <span class="var">t_4</span>.<br>
+So the attacker may know <span class="var">t_4</span> in phase 1.<br>
+<span class="pred">attacker_p1</span>(<span class="var">t_4</span>).<br>
+
+<li><a name=step9>By <a href="#step1">1</a>, the attacker may know <span class="var">d_2</span> in phase 1.<br>
+Using the function <span class="fun">h</span> the attacker may obtain <span class="fun">h</span>(<span class="var">d_2</span>) in phase 1.<br>
+<span class="pred">attacker_p1</span>(<span class="fun">h</span>(<span class="var">d_2</span>)).<br>
+
+<li><a name=step10>By <a href="#step9">9</a>, the attacker may know <span class="fun">h</span>(<span class="var">d_2</span>) in phase 1.<br>
+By <a href="#step8">8</a>, the attacker may know <span class="var">t_4</span> in phase 1.<br>
+By <a href="#step6">6</a>, the attacker may know <span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[]) in phase 1.<br>
+Using the function <span class="fun">3-tuple</span> the attacker may obtain <span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[])) in phase 1.<br>
+<span class="pred">attacker_p1</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[]))).<br>
+
+<li><a name=step11>The message <span class="var">d_2</span> that the attacker may have in phase 1 by <a href="#step1">1</a> may be received at input <a href="process_1.html#occ20" target="process" class="occ">{20}</a>.<br>
+The message <span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>,<span class="fun">sign</span>(<span class="fun"></span>(<span class="fun">h</span>(<span class="var">d_2</span>),<span class="var">t_4</span>),<span class="name">skTSA</span>[])) that the attacker may have in phase 1 by <a href="#step10">10</a> may be received at input <a href="process_1.html#occ24" target="process" class="occ">{24}</a>.<br>
+So event <span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>) may be executed at <a href="process_1.html#occ26" target="process" class="occ">{26}</a>.<br>
+<span class="pred">event</span>(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>)).<br>
+
+<li><a name=step12>By <a href="#step11">11</a>, <span class="pred">event</span>(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>)).<br>
+The goal is reached, represented in the following fact:<br>
+<span class="pred">event</span>(<span class="fun">ClientAccepts</span>(<span class="var">sid_3</span>,<span class="var">d_2</span>,<span class="var">t_4</span>,<span class="fun">eNew</span>)).<br>
+
+</ol>
+</body>
+</html>
