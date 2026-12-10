@@ -7,13 +7,7 @@
 
    VARIANTA CORECTATA: fiecare parte accepta cheia publica primita NUMAI daca este
    cheia celuilalt din PKI (tabela pki). Atacatorul nu mai poate strecura cheia lui, g^z.
-   In practica: cheie publica semnata de o autoritate (certificat), ca in TLS.
-
-   Rulare:  proverif dh_fix.pv
-   Rezultat obtinut:
-     client_key_secrecy: true   (proprietate demonstrata)
-     server_key_secrecy: true   (proprietate demonstrata)
-     sanitate:           false  (clientul poate stabili o cheie, deci modelul e executabil) *)
+   In practica: cheie publica semnata de o autoritate (certificat), ca in TLS. *)
 
 (* canalul public, controlat de atacatorul Dolev-Yao *)
 free c: channel.
@@ -39,6 +33,8 @@ fun skOf(host): exponent [private].
 (* (!!! fixul) PKI: leaga numele agentului de cheia lui publica.
    Doar procesul principal scrie in tabela; atacatorul nu poate adauga intrari. *)
 table pki(host, G).
+(* table este o baza de date globala, cu randuri de forma (nume, cheie publica) *)
+(* corespunde directorului public sigur din modelul DY - ca o autoritate de certificare *)
 
 (* doua secrete: daca atacatorul afla cheia de sesiune, le poate decripta *)
 free secretC: bitstring [private].
